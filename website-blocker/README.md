@@ -71,3 +71,7 @@ Chrome may describe these as permission to "read your browsing history". The ext
 
 - It blocks websites only in Chrome, not in other browsers or phone apps.
 - You can turn it off or remove it at any time.
+
+## License
+
+[MIT](../LICENSE)
