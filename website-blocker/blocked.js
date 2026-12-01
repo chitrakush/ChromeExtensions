@@ -1,4 +1,4 @@
-import { getCounts, isWorkTime } from "./common.js";
+import { getCounts, getHours, isWorkTime, formatTime } from "./common.js";
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 const site = q.get("site") ?? "";
@@ -9,7 +9,9 @@ async function render() {
   $("site").textContent = site;
   $("count").textContent = n;
   $("label").textContent = `${n === 1 ? "time" : "times"} you tried to open this site during work time today`;
-  const over = !isWorkTime();
+  const hours = await getHours();
+  const over = !isWorkTime(hours);
+  $("hours").textContent = `Back at ${formatTime(hours.end)}`;
   $("hours").hidden = over;
   $("go").hidden = !(over && /^https?:\/\//i.test(url));
   if (!$("go").hidden) $("go").href = url;

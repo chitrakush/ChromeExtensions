@@ -1,4 +1,4 @@
-import { isWorkTime, dayKey, matchSite, getSites, getCounts } from "./common.js";
+import { isWorkTime, getHours, dayKey, matchSite, getSites, getCounts } from "./common.js";
 
 let queue = Promise.resolve(); // serialize writes so no visit is lost
 const recent = new Map(); // tabId -> { site, time }
@@ -20,9 +20,9 @@ async function block(tabId, site, url) {
 }
 
 async function onNavigate(d) {
-  if (d.frameId !== 0 || d.documentLifecycle === "prerender" || !isWorkTime()) return;
+  if (d.frameId !== 0 || d.documentLifecycle === "prerender") return;
   const site = matchSite(d.url, await getSites());
-  if (!site) return;
+  if (!site || !isWorkTime(await getHours())) return;
 
   // One attempt can fire both events; count it once.
   const last = recent.get(d.tabId);
@@ -36,9 +36,9 @@ chrome.webNavigation.onBeforeNavigate.addListener(onNavigate);
 chrome.webNavigation.onCommitted.addListener(onNavigate);
 chrome.tabs.onRemoved.addListener((id) => recent.delete(id));
 
-// Tabs that were already open when work time began, or when a site was added.
+// Tabs that were already open when block time began, or when settings changed.
 async function sweep() {
-  if (!isWorkTime()) return;
+  if (!isWorkTime(await getHours())) return;
   const sites = await getSites();
   for (const tab of await chrome.tabs.query({})) {
     const site = matchSite(tab.url ?? "", sites);
@@ -54,7 +54,7 @@ async function ensureAlarm() {
 ensureAlarm();
 chrome.alarms.onAlarm.addListener(sweep);
 chrome.runtime.onStartup.addListener(sweep);
-chrome.storage.onChanged.addListener((c) => { if (c.sites) sweep(); });
+chrome.storage.onChanged.addListener((c) => { if (c.sites || c.hours) sweep(); });
 
 // Built-in sites, merged into the list once; removing one later sticks.
 const BUILT_IN = ["youtube.com", "instagram.com"];

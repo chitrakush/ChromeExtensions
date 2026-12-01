@@ -1,4 +1,4 @@
-import { getSites, getCounts, normalizeSite, matchSite } from "./common.js";
+import { getSites, getCounts, getHours, validHours, formatTime, normalizeSite, matchSite } from "./common.js";
 const $ = (id) => document.getElementById(id);
 const save = async (sites) => { await chrome.storage.local.set({ sites }); await render(); };
 
@@ -39,4 +39,20 @@ $("form").onsubmit = async (e) => {
   e.preventDefault();
   if (await add($("input").value)) $("input").value = "";
 };
+
+$("time").onsubmit = async (e) => {
+  e.preventDefault();
+  const hours = { start: $("start").value, end: $("end").value };
+  if (!validHours(hours)) {
+    $("timeStatus").textContent = "End time must be later than start time";
+    return;
+  }
+  await chrome.storage.local.set({ hours });
+  $("timeStatus").textContent = `Saved: ${formatTime(hours.start)} to ${formatTime(hours.end)}`;
+};
+$("time").oninput = () => { $("timeStatus").textContent = ""; };
+
+const saved = await getHours();
+$("start").value = saved.start;
+$("end").value = saved.end;
 render();

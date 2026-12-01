@@ -8,7 +8,7 @@ There is no password. The goal is to make you notice the habit, not to lock you 
 
 ## Features
 
-- **Work hours only:** blocks sites Monday to Friday, 10:00 AM to 6:00 PM, using your computer's clock.
+- **Your own block time:** blocks sites Monday to Friday, during the hours you set in the toolbar popup, using your computer's clock. It starts as 10:00 AM to 6:00 PM.
 - **Daily count:** counts your attempts to open each site during work hours, and starts again each day. Refreshing the block page doesn't add to the count.
 - **Your own list:** YouTube and Instagram are included. Add or remove any site from the toolbar popup.
 - **Subdomains included:** blocking `youtube.com` also blocks `m.youtube.com` and `music.youtube.com`.
@@ -37,12 +37,12 @@ The extension works only in the Chrome profile where you install it. To block si
 
 - **Add a site:** click the extension icon, type an address such as `example.com`, and click **Add**. Or open the site and click **Block [site]**.
 - **Remove a site:** click the extension icon, then **Remove** next to the site.
+- **Set the block time:** click the extension icon, choose a start and end time, and click **Save**. It applies right away, including to open tabs. The end must be later than the start on the same day, so the block time can't run past midnight.
 
 ## Customize it
 
 After any edit, click the reload icon on the extension's card in `chrome://extensions`.
 
-- **Hours:** change `START_HOUR` and `END_HOUR` (24-hour clock) in `common.js`. The "Back at 6:00 PM" text in `blocked.html` and the hours in `popup.html` need changing separately.
 - **Days:** change `isWorkTime` in `common.js`, and the days shown in `popup.html`.
 - **Message:** edit the text in `blocked.html`.
 
@@ -52,15 +52,15 @@ Get the latest code (`git pull`, or download the ZIP again and replace the files
 
 ## Uninstall
 
-Open `chrome://extensions` and click **Remove** on Work Time Blocker. This also deletes your site list and counts.
+Open `chrome://extensions` and click **Remove** on Work Time Blocker. This also deletes your site list, block time and counts.
 
 ## Privacy
 
-The extension has no servers, analytics or tracking. Your site list and counts are stored by Chrome on your computer.
+The extension has no servers, analytics or tracking. Your site list, block time and counts are stored by Chrome on your computer.
 
 | Permission | Why it is needed |
 |---|---|
-| `storage` | Save your site list and daily counts |
+| `storage` | Save your site list, block time and daily counts |
 | `tabs` | Find open tabs on blocked sites and show the block page |
 | `webNavigation` | Detect when you open a blocked site |
 | `alarms` | Check open tabs once a minute during work hours |

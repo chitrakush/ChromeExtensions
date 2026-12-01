@@ -4,8 +4,16 @@
 <title>Work Time Blocker</title>
 <link rel="stylesheet" href="style.css">
 <body class="popup">
+<h2>Block time</h2>
+<p class="muted">Monday to Friday</p>
+<form id="time">
+  <input id="start" type="time" aria-label="Start time" required>
+  <span>to</span>
+  <input id="end" type="time" aria-label="End time" required>
+  <button>Save</button>
+</form>
+<p id="timeStatus" role="status"></p>
 <h2>Blocked sites</h2>
-<p class="muted">Monday to Friday, 10 AM to 6 PM</p>
 <button id="current" hidden></button>
 <form id="form"><input id="input" placeholder="example.com" aria-label="Website" autofocus><button>Add</button></form>
 <p id="error" role="alert"></p>

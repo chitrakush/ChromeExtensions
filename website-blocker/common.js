@@ -1,10 +1,26 @@
-// Work hours, in this computer's local time.
-export const START_HOUR = 10;
-export const END_HOUR = 18;
+// Block time used until one is saved in the popup (24-hour, local time).
+export const DEFAULT_HOURS = { start: "10:00", end: "18:00" };
 
-export function isWorkTime(d = new Date()) {
+export async function getHours() {
+  return (await chrome.storage.local.get({ hours: DEFAULT_HOURS })).hours;
+}
+
+// "HH:MM" strings compare correctly as text. The end must be later that day.
+export function validHours({ start, end }) {
+  const time = /^([01]\d|2[0-3]):[0-5]\d$/;
+  return time.test(start) && time.test(end) && start < end;
+}
+
+export function isWorkTime({ start, end }, d = new Date()) {
   const day = d.getDay(); // 0 = Sunday, 6 = Saturday
-  return day >= 1 && day <= 5 && d.getHours() >= START_HOUR && d.getHours() < END_HOUR;
+  const now = [d.getHours(), d.getMinutes()].map((n) => String(n).padStart(2, "0")).join(":");
+  return day >= 1 && day <= 5 && now >= start && now < end;
+}
+
+// "18:30" -> "6:30 PM"
+export function formatTime(time) {
+  const [h, m] = time.split(":");
+  return `${h % 12 || 12}:${m} ${h < 12 ? "AM" : "PM"}`;
 }
 
 export function dayKey(d = new Date()) {
