@@ -74,4 +74,4 @@ Chrome may describe these as permission to "read your browsing history". The ext
 
 ## License
 
-[MIT](../LICENSE)
+[MIT](LICENSE). This license applies only to the contents of this `website-blocker` folder, not to anything else in the repository.
