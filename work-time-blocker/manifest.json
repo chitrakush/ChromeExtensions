@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Work Time Blocker",
+  "version": "1.0.0",
+  "description": "Blocks distracting sites on weekdays, 10 AM to 6 PM, and counts your visits.",
+  "minimum_chrome_version": "120",
+  "incognito": "split",
+  "permissions": ["storage", "tabs", "webNavigation", "alarms"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "Work Time Blocker" }
+}
